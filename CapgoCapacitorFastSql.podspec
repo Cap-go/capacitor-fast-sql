@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
   s.homepage = package['repository']['url']
   s.author = package['author']
   s.source = { :git => package['repository']['url'], :tag => s.version.to_s }
-  s.ios.deployment_target = '15.0'
+  s.ios.deployment_target = '16.0'
   s.swift_version = '5.1'
   s.default_subspecs = 'Core'
 

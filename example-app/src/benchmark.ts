@@ -1,5 +1,9 @@
 import { Capacitor } from '@capacitor/core';
-import { CapacitorUpdater } from '@capgo/capacitor-updater';
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async (): Promise<void> => undefined,
+  current: async () => ({ bundle: { id: 'builtin' } }),
+};
 import { FastSQLVectorStore, CapgoCapacitorFastSql, NativeSQLConnection } from '@capgo/capacitor-fast-sql';
 import { runCurrentBenchmark } from './benchmarks/current';
 import { runComparison } from './benchmarks/comparison';

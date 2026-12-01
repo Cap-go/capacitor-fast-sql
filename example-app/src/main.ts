@@ -1,5 +1,8 @@
 import './benchmark';
-import { CapacitorUpdater } from '@capgo/capacitor-updater';
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async (): Promise<void> => undefined,
+};
 import { Capacitor } from '@capacitor/core';
 import type { SQLConnection } from '@capgo/capacitor-fast-sql';
 import { FastSQL } from '@capgo/capacitor-fast-sql';
