@@ -379,8 +379,6 @@ const matches = await store.query({
 
 > Note: Web support is intended for minimal testing only. The primary focus is iOS/Android.
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -391,6 +389,8 @@ If you only need one isolated capability from this plugin without the full featu
 - [`@capgo/capacitor-data-storage-sqlite`](https://github.com/Cap-go/capacitor-data-storage-sqlite) ([docs](https://capgo.app/docs/plugins/data-storage-sqlite/)) — Focused alternative if you only need Persistent native SQLite-backed storage on iOS, Android, and Web. Simple zero-SQL key/value string store (`get`, `set`, `remove`, `keys`, `filtervalues`, JSON import/export) backed by SQLite.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
