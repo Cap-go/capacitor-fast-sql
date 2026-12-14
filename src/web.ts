@@ -10,6 +10,7 @@ import type {
   IsolationLevel,
   WebConfig,
 } from './definitions';
+import { createSqlitePromiser } from './sqlite-promiser';
 import { assertSupportedIsolation } from './transaction-isolation';
 
 type DbInfo = {
@@ -55,7 +56,7 @@ export class CapgoCapacitorFastSqlWeb extends WebPlugin implements CapgoCapacito
   private getPromiser(): Promise<Worker1Promiser> {
     if (!this.promiserPromise) {
       const config = this.webConfig.worker !== undefined ? { worker: this.webConfig.worker } : undefined;
-      this.promiserPromise = sqlite3Worker1Promiser.v2(config);
+      this.promiserPromise = createSqlitePromiser(sqlite3Worker1Promiser, config);
     }
     return this.promiserPromise;
   }
