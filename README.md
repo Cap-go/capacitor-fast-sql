@@ -1,5 +1,7 @@
 # Capacitor SQLite Plugin: Fast SQL for iOS, Android and Web
 
+<a id="capgocapacitor-fast-sql"></a>
+
 Run SQLite fast in your Capacitor app: queries go through a local HTTP channel instead of the bridge, so large result sets and sync jobs stay quick. A practical replacement for IndexedDB, with optional encryption.
 
 `@capgo/capacitor-fast-sql` is a Capacitor plugin for iOS, Android and Web, usable in Ionic and plain Capacitor apps. It runs native SQLite on iOS and Android and the official SQLite Wasm build on the web.
