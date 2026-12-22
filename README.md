@@ -1,13 +1,17 @@
-# @capgo/capacitor-fast-sql
+# Capacitor SQLite Plugin: Fast SQL for iOS, Android and Web
+
+<a id="capgocapacitor-fast-sql"></a>
 
 Run SQLite fast in your Capacitor app: queries go through a local HTTP channel instead of the bridge, so large result sets and sync jobs stay quick. A practical replacement for IndexedDB, with optional encryption.
+
+`@capgo/capacitor-fast-sql` is a Capacitor plugin for iOS, Android and Web, usable in Ionic and plain Capacitor apps. It runs native SQLite on iOS and Android and the official SQLite Wasm build on the web.
 
 <a href="https://capgo.app/?ref=plugin_fast_sql"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-fast-sql" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
 <div align="center">
   <p><b>Capgo</b>: push fixes to your Capacitor users in minutes, build signed iOS and Android apps without a Mac, and roll back in one click.</p>
   <h2><a href="https://capgo.app/register/?ref=plugin_fast_sql">➡️ Get started for free</a></h2>
-  <p>14-day unlimited free trial. No credit card required</p>
+  <p>14-day free trial</p>
 </div>
 
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_fast_sql) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-fast-sql` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-fast-sql to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_fast_sql) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_fast_sql)
@@ -37,7 +41,9 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Web**: `configureWeb()` sets up the official SQLite Wasm module, with OPFS persistence when your server allows it.
 - **Platforms**: iOS, Android and Web. Native SQLite on iOS and Android, SQLite Wasm on web.
 
-## Why Fast SQL?
+<a id="why-fast-sql"></a>
+
+## Why use Fast SQL for SQLite in Capacitor?
 
 Traditional Capacitor plugins serialize data through the JavaScript bridge, which becomes inefficient with large datasets. Fast SQL solves this by establishing a local HTTP server for direct native communication, making it ideal for:
 
@@ -49,9 +55,11 @@ Traditional Capacitor plugins serialize data through the JavaScript bridge, whic
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/fast-sql/
+Read the full [Capacitor Fast SQL plugin documentation](https://capgo.app/docs/plugins/fast-sql/) on the Capgo docs, or start with the [Capacitor Fast SQL getting started guide](https://capgo.app/docs/plugins/fast-sql/getting-started/).
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -63,20 +71,11 @@ The most complete doc is available here: https://capgo.app/docs/plugins/fast-sql
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+Upgrading an existing app from v8? Read [Migrating from v8 to v9](#migrating-from-v8-to-v9) before you run the install command, because v9 needs Capacitor 9 installed in the same step.
 
-v9 of `@capgo/capacitor-fast-sql` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+<a id="install"></a>
 
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-fast-sql@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Install
+## Install the Capacitor Fast SQL plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -160,7 +159,9 @@ Then reference it in your `AndroidManifest.xml`:
 </application>
 ```
 
-## Encryption
+<a id="encryption"></a>
+
+## SQLite encryption with SQLCipher
 
 ### Android
 
@@ -196,7 +197,9 @@ pod 'CapgoCapacitorFastSql/SQLCipher', :path => '../../node_modules/@capgo/capac
 
 Then run `pod install` in the `ios/App` directory. If you skip this subspec, keep `encrypted: false`.
 
-## Web Platform
+<a id="web-platform"></a>
+
+## SQLite Wasm on the web
 
 On the web, this plugin uses the official [@sqlite.org/sqlite-wasm](https://github.com/sqlite/sqlite-wasm) build with [OPFS](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) for persistence. SQLite reads and writes the database file directly, it is not loaded entirely into RAM or mirrored through IndexedDB.
 
@@ -379,6 +382,19 @@ const matches = await store.query({
 
 > Note: Web support is intended for minimal testing only. The primary focus is iOS/Android.
 
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-fast-sql` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-fast-sql@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -390,7 +406,9 @@ If you only need one isolated capability from this plugin without the full featu
 
 <!-- capgo-related-plugins:end -->
 
-## API
+<a id="api"></a>
+
+## Capacitor Fast SQL plugin API
 
 <docgen-index>
 
